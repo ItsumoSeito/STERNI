@@ -1,0 +1,24 @@
+{
+  "name": "npm-version-finder",
+  "version": "1.0.0",
+  "description": "Find the earliest version of an NPM package that has at least a certain version of a dependency",
+  "main": "find-version.js",
+  "scripts": {
+    "start": "node find-version.js",
+    "test": "node find-version.js express@4.21.2 body-parser@1.20.0"
+  },
+  "keywords": [
+    "npm",
+    "version",
+    "dependency",
+    "security",
+    "vulnerability"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "pacote": "^19.0.0",
+    "semver": "^7.6.3"
+  }
+}
