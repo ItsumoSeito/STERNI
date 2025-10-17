@@ -1,4 +1,4 @@
-# NPM Version Finder
+# STERNI – Systematic Tool for Early Release Npm Identification
 
 A utility script to find the earliest version of an NPM package that contains at least a specified version of a dependency (including transitive dependencies). This is particularly useful when dealing with vulnerable package versions and finding safe upgrade paths.
 
