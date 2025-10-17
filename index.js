@@ -1,9 +1,9 @@
-#!/usr/bin/env node
+#!/usr/bin/env bun
 
-const { execSync } = require('child_process');
-const semver = require('semver');
-const pacote = require('pacote');
-const chalk = require('chalk');
+import { execSync } from 'child_process';
+import semver from 'semver';
+import pacote from 'pacote';
+import chalk from 'chalk';
 
 // Cache for package manifests to avoid redundant API calls
 const manifestCache = new Map();
@@ -342,7 +342,7 @@ async function findEarliestVersion(targetPackage, dependencyPackage, minDependen
     const version = filteredVersions[i];
     
     if (filteredVersions.length <= 10 || (filteredVersions.length > 10 && i % 10 === 0)) {
-      console.log(chalk.gray(`⏳ Progress: ${i + 1}/${filteredVersions.length} versions checked...`));
+      console.log(chalk.gray(`⏳ Progress: Checking version ${i + 1}/${filteredVersions.length}...`));
     }
     
     const result = await checkAllPathsCompatible(
@@ -418,12 +418,12 @@ const packageArgs = args.filter(arg => !arg.startsWith('--'));
 if (packageArgs.length < 2) {
   console.log(chalk.blue.bold('\n📦 NPM Version Finder\n'));
   console.log(chalk.yellow('Usage:'));
-  console.log(chalk.white('  node find-version.js <target-package[@version]> <dependency-package@min-version> [options]'));
+  console.log(chalk.white('  bun start <target-package[@version]> <dependency-package@min-version> [options]'));
   console.log(chalk.gray('\nExamples:'));
-  console.log(chalk.white('  node find-version.js express body-parser@1.20.0'));
-  console.log(chalk.white('  node find-version.js express@4.21.2 body-parser@1.20.0'));
-  console.log(chalk.white('  node find-version.js react-scripts@5.0.1 rollup@2.79.2 --all-paths'));
-  console.log(chalk.white('  npm start express@4.21.2 body-parser@1.20.0'));
+  console.log(chalk.white('  bun start express body-parser@1.20.0'));
+  console.log(chalk.white('  bun start express@4.21.2 body-parser@1.20.0'));
+  console.log(chalk.white('  bun start react-scripts@5.0.1 rollup@2.79.2 --all-paths'));
+  console.log(chalk.white('  bun start express@4.21.2 body-parser@1.20.0'));
   console.log(chalk.gray('\nArguments:'));
   console.log(chalk.white('  <target-package[@version]>        The package to search in (optional: minimum version to check from)'));
   console.log(chalk.white('  <dependency-package@min-version>  The dependency to find with minimum version'));

@@ -1,11 +1,12 @@
 {
-  "name": "npm-version-finder",
+  "name": "STERNI",
   "version": "1.0.0",
-  "description": "Find the earliest version of an NPM package that has at least a certain version of a dependency",
-  "main": "find-version.js",
+  "description": "STERNI – Find the earliest version of an NPM package that has at least a certain version of a dependency",
+  "main": "index.js",
+  "type": "module",
   "scripts": {
-    "start": "node find-version.js",
-    "test": "node find-version.js express@4.21.2 body-parser@1.20.0"
+    "start": "bun index.js",
+    "test": "bun index.js express@4.21.2 body-parser@1.20.0"
   },
   "keywords": [
     "npm",

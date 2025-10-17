@@ -10,19 +10,13 @@ When a security vulnerability is discovered in a dependency (direct or transitiv
 
 ```bash
 cd npm-version-finder
-npm install
+bun install
 ```
 
 ## Usage
 
 ```bash
-node find-version.js <target-package[@version]> <dependency-package@min-version>
-```
-
-Or using npm scripts:
-
-```bash
-npm start <target-package[@version]> <dependency-package@min-version>
+bun start <target-package[@version]> <dependency-package@min-version>
 ```
 
 ### Parameters
@@ -36,29 +30,25 @@ npm start <target-package[@version]> <dependency-package@min-version>
 Find the earliest version of `express` that has at least version `1.20.0` of `body-parser`:
 
 ```bash
-node find-version.js express body-parser@1.20.0
-# or
-npm start express body-parser@1.20.0
+bun start express body-parser@1.20.0
 ```
 
 Find the earliest version of `express` **starting from 4.21.2** that has `body-parser@1.20.0` (much faster):
 
 ```bash
-node find-version.js express@4.21.2 body-parser@1.20.0
-# or
-npm start express@4.21.2 body-parser@1.20.0
+bun start express@4.21.2 body-parser@1.20.0
 ```
 
 Find the earliest version of `react-scripts` that has at least version `5.0.0` of `webpack`:
 
 ```bash
-npm start react-scripts webpack@5.0.0
+bun start react-scripts webpack@5.0.0
 ```
 
 Works with scoped packages too:
 
 ```bash
-npm start @babel/core@7.0.0 @babel/parser@7.20.0
+bun start @babel/core@7.0.0 @babel/parser@7.20.0
 ```
 
 ## How It Works
@@ -98,18 +88,18 @@ The script will display:
 Without version filtering (checks all 283 versions):
 
 ```bash
-$ npm start express body-parser@1.20.0
+$ bun start express body-parser@1.20.0
 
 Searching for earliest version of "express" with "body-parser" >= 1.20.0...
-(Including transitive dependencies)
+(Checking all dependency paths for compatibility)
 
 Found 283 versions of express
 Checking each version (this may take a while)...
 
-Progress: 1/283 versions checked...
-Progress: 11/283 versions checked...
+Progress: Checking version 1/283...
+Progress: Checking version 11/283...
 ...
-Progress: 251/283 versions checked...
+Progress: Checking version 251/283...
 
 ✓ Found: express@4.18.0
   └─ body-parser: 1.20.0
@@ -123,17 +113,17 @@ Result:
 
 With version filtering (much faster, only checks versions >= 4.15.0):
 ```bash
-$ npm start express@4.15.0 body-parser@1.20.0
+$ bun start express@4.15.0 body-parser@1.20.0
 
 Searching for earliest version of "express" with "body-parser" >= 1.20.0...
-(Including transitive dependencies)
+(Checking all dependency paths for compatibility)
 
 Found 283 versions of express
 Filtering to 68 versions (>= 4.15.0)
 Checking each version (this may take a while)...
 
-Progress: 1/68 versions checked...
-Progress: 11/68 versions checked...
+Progress: Checking version 1/68...
+Progress: Checking version 11/68...
 ...
 
 ✓ Found: express@4.18.0
@@ -149,7 +139,7 @@ Result:
 ### Example Output (Transitive Dependency)
 ```
 Searching for earliest version of "react-scripts" with "webpack" >= 5.0.0...
-(Including transitive dependencies)
+(Checking all dependency paths for compatibility)
 
 Found 150 versions of react-scripts
 Checking each version (this may take a while)...
@@ -174,14 +164,14 @@ If the dependency is found transitively, the output will show:
 
 ## Requirements
 
-- Node.js (v14 or higher recommended for `pacote` compatibility)
-- npm (available in PATH)
+- Bun (recommended: latest version for best compatibility)
 - Internet connection to query the NPM registry
 
 ## Dependencies
 
 - `semver`: For semantic version comparison
 - `pacote`: For efficient package manifest fetching
+- `chalk`: For colored terminal output
 
 ## Performance Considerations
 
@@ -199,5 +189,5 @@ If the dependency is found transitively, the output will show:
 1. **Always specify a minimum target version when possible** - This is the biggest performance improvement
 2. For popular packages with hundreds of versions, expect the full search to take several minutes
 3. The script caches manifests, so checking multiple dependencies in the same package will be faster
-4. Use `--` to pass arguments through npm: `npm start -- express@4.0.0 body-parser@1.20.0`
+4. Use Bun's native speed for faster execution compared to Node.js
 
